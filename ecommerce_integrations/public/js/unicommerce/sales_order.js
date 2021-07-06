@@ -7,9 +7,10 @@ frappe.ui.form.on("Sales Order", {
 				function () {
 					frappe.call({
 						method:
-							"ecommerce_integrations.unicommerce.utils.get_unicommerce_order_url",
+							"ecommerce_integrations.unicommerce.utils.get_unicommerce_document_url",
 						args: {
 							code: frm.doc.unicommerce_order_code,
+							doctype: frm.doc.doctype,
 						},
 						callback: function (r) {
 							if (!r.exc) {
